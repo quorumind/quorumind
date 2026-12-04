@@ -608,6 +608,17 @@ fieldset > legend {
   line-height: normal;
 }
 
+/* Safari on iOS draws a date field at the width of its own picker, wider than its column, and at its own height,
+   taller when empty: the field keeps the width and height of the others, its date on the start side. */
+.input[type="date"] {
+  min-inline-size: 0;
+  appearance: none;
+}
+
+.input[type="date"]::-webkit-date-and-time-value {
+  text-align: start;
+}
+
 .select {
   padding-inline: var(--space-3);
   cursor: pointer;
@@ -3687,13 +3698,15 @@ input[type="radio"]:disabled {
   align-items: center;
 }
 
-/* A segmented control: buttons of a fieldset, the chosen one pressed (aria-pressed) and filled with the primary color. */
+/* A segmented control: buttons of a fieldset, the chosen one pressed (aria-pressed) and filled with the primary color.
+   Its corners are half the height of one row of buttons: a pill on one line, rounded corners when a narrow screen
+   wraps the options (a full radius turned it into a stadium). */
 .segmented {
   display: inline-flex;
   padding: 3px;
   margin: 0;
   border: 1px solid var(--line-control);
-  border-radius: var(--radius-full);
+  border-radius: calc(var(--fs-md) * 0.75 + 10px);
   background: var(--surface);
   gap: 2px;
   flex-wrap: wrap;
@@ -4519,20 +4532,23 @@ button.chip:active {
   background: var(--thesis-soft);
 }
 
+/* One cell the size of the frame: a percentage of an auto-sized row means nothing, and a large logo would spill out. */
 .logo-preview {
   flex: none;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   inline-size: 144px;
   block-size: 80px;
   padding: var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .logo-preview img {
-  max-inline-size: 100%;
-  max-block-size: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: contain;
 }
 
