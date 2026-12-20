@@ -76,15 +76,21 @@ export const DEFAULT_OPENROUTER_MODELS = [
   "anthropic/claude-fable-5.2",
   "anthropic/claude-sonnet-5.5",
   "anthropic/claude-haiku-5.5",
-  "openai/gpt-6.1-sol",
-  "openai/gpt-6-astra",
-  "google/gemini-4-argon",
+  "openai/gpt-6.2-sol",
+  "openai/gpt-6.3-astra",
+  "google/gemini-4-carbon",
   "google/gemini-3.8-flash",
   "mistralai/mistral-large-4-0",
   "mistralai/mistral-medium-3-5",
+  "mistralai/mistral-5-flash",
 ];
 // The dearest models of the catalog: chosen by hand, never a default, whatever the order the catalog arrives in.
-const NEVER_DEFAULT_MODELS = new Set(["anthropic/claude-fable-5.2", "anthropic/claude-fable-5.1", "openai/gpt-6-astra"]);
+const NEVER_DEFAULT_MODELS = new Set([
+  "anthropic/claude-fable-5.2",
+  "anthropic/claude-fable-5.1",
+  "openai/gpt-6.3-astra",
+  "openai/gpt-6-astra",
+]);
 
 /**
  * The models a default lineup may seat: neither a host's premium models nor the dearest ones, unless the catalog
