@@ -71,8 +71,9 @@ export interface ConnectOptions {
 export async function connectPostgres(url: string, options: ConnectOptions = {}): Promise<Database> {
   const { attempts = 30, delayMs = 2_000, log = console.warn } = options;
   const pool = new pg.Pool({ connectionString: url, max: 10, options: "-c TimeZone=UTC" });
-  // An idle connection the server closed (a restart, for instance) is replaced at the next query.
-  pool.on("error", (error) => console.error(`PostgreSQL connection lost: ${error.message}`));
+  // An idle connection the server closed (a restart, for instance) is replaced at the next query: worth a note, not
+  // an error. A query that really fails is reported by its caller.
+  pool.on("error", (error) => log(`PostgreSQL connection lost: ${error.message}`));
   for (let attempt = 1; ; attempt++) {
     try {
       await pool.query("SELECT 1");
