@@ -67,7 +67,8 @@ describe("the requirements sheet's validation", () => {
     fireEvent.click(screen.getByRole("button", { name: /Start the debate/ }));
     const launch = screen.getByLabelText("Users at launch");
     await waitFor(() => expect(launch.getAttribute("aria-invalid")).toBe("true"));
-    expect(document.activeElement).toBe(launch);
+    // The focus moves in an effect, just after the field is marked
+    await waitFor(() => expect(document.activeElement).toBe(launch));
   });
 });
 
