@@ -11,7 +11,7 @@
   "dependencies": {
     "@hono/node-server": "2.1.11",
     "@quorumind/core": "*",
-    "hono": "4.13.19",
+    "hono": "4.13.26",
     "nodemailer": "10.6.1",
     "pg": "8.23.1",
     "unpdf": "2.2.1",
